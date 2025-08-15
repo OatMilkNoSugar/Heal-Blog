@@ -1,0 +1,362 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thấu Hiểu Sức Khỏe – Blog Dark</title>
+  <meta name="description" content="Blog sức khỏe hiện đại: lý do thấu hiểu sức khỏe, giấc ngủ, nước uống, khảo sát, thống kê chuyên nghiệp.">
+  <style>
+    :root{
+      --bg:#0b0c0f; --panel:#12141a; --muted:#181b22; --line:#232633;
+      --text:#e9ecf1; --sub:#a7afbf;
+      --brand:#00e5ff; --brand2:#1de9b6;
+      --ok:#1de9b6; --warn:#ffd166; --bad:#ff6b6b;
+      --shadow: 0 10px 30px rgba(0,0,0,.5); --radius: 14px;
+    }
+    *{box-sizing:border-box} html,body{margin:0;padding:0}
+    body{background:var(--bg);color:var(--text);font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Helvetica Neue", Noto Sans, sans-serif;scroll-behavior:smooth}
+    a{color:var(--brand);text-decoration:none} a:hover{text-decoration:underline}
+    img{max-width:100%;display:block;border-radius:12px}
+    .container{max-width:1100px;margin:0 auto;padding:0 20px}
+
+    /* Header */
+    header.site{position:sticky;top:0;z-index:50;background:rgba(11,12,15,.75);backdrop-filter: blur(10px);border-bottom:1px solid var(--line)}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:800}
+    .logo{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,var(--brand),var(--brand2));box-shadow:0 8px 24px rgba(0,229,255,.25)}
+    .menu{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+    .menu a{padding:8px 10px;border-radius:10px;color:var(--text);font-weight:600}
+    .menu a:hover{background:var(--muted)}
+    .cta{padding:10px 14px;border-radius:12px;background:linear-gradient(90deg,var(--brand),var(--brand2));color:#001015;font-weight:800;box-shadow:0 8px 24px rgba(0,229,255,.25)}
+
+    /* Hero */
+    .hero{position:relative}
+    .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center;padding:56px 0 26px 0}
+    .hero h1{font-size:44px;line-height:1.1;margin:0 0 12px;font-weight:900}
+    .hero p{color:var(--sub);font-size:18px;margin:0 0 18px}
+    .hero .actions{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{border:1px solid var(--line);padding:12px 16px;border-radius:12px;background:var(--panel);color:var(--text);font-weight:700;box-shadow:var(--shadow)}
+    .btn--primary{background:linear-gradient(90deg,var(--brand),var(--brand2));color:#001015;border:none}
+    .hero .art{background:linear-gradient(135deg,#0e1116,#0b1418);border:1px solid var(--line);border-radius:16px;padding:10px;box-shadow:var(--shadow)}
+
+    /* Sections */
+    section{padding:56px 0;border-top:1px dashed var(--line)}
+    section h2{font-size:28px;margin:0 0 12px}
+    section p.lead{color:var(--sub);margin:0 0 22px}
+
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+
+    /* Tables & tools */
+    table{width:100%;border-collapse:collapse;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+    th,td{padding:12px;text-align:center;border-bottom:1px solid var(--line)}
+    th{background:#151823;color:var(--brand)}
+    tr:nth-child(even) td{background:#141721}
+    .tool .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    input,select{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:#0f1319;color:var(--text);outline:none}
+    input:focus,select:focus{box-shadow:0 0 0 4px rgba(0,229,255,.25);border-color:var(--brand)}
+    .result{margin-top:10px;font-weight:800;color:var(--ok)}
+
+    /* Posts */
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .post h4{margin:8px 0 0}
+    .post p{color:var(--sub);margin:0}
+
+    /* Stats */
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;text-align:center}
+    .stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+    .num{font-size:36px;font-weight:900}
+    .hint{color:var(--sub)}
+
+    /* Reveal */
+    .reveal{opacity:0;transform:translateY(16px);transition:all .7s ease}
+    .reveal.visible{opacity:1;transform:none}
+
+    /* Footer */
+    footer{padding:40px 0;border-top:1px solid var(--line);color:var(--sub)}
+
+    /* Responsive */
+    @media (max-width: 960px){
+      .hero .wrap{grid-template-columns:1fr;gap:20px}
+      .grid-3,.cards,.tool .row,.stats{grid-template-columns:1fr}
+      .menu{display:none}
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="site">
+    <div class="container nav">
+      <div class="brand"><div class="logo">💧</div><div>Thấu Hiểu Sức Khỏe</div></div>
+      <nav class="menu">
+        <a href="#why">Vì sao?</a>
+        <a href="#sleep">Giấc ngủ</a>
+        <a href="#water">Nước uống</a>
+        <a href="#checkup">Khảo sát</a>
+        <a href="#news">Bài viết</a>
+        <a href="#stats">Thống kê</a>
+      </nav>
+      <a class="cta" href="#start">Bắt đầu</a>
+    </div>
+  </header>
+
+  <main id="start">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container wrap">
+        <div class="intro reveal">
+          <h1>Hiểu cơ thể để <span style="background:linear-gradient(90deg,var(--brand),var(--brand2));-webkit-background-clip:text;background-clip:text;color:transparent">sống tốt hơn</span></h1>
+          <p>Blog sức khỏe dark mode chuyên nghiệp: lý do thấu hiểu sức khỏe, giấc ngủ bao nhiêu là đủ, bù nước thế nào cho đúng – kèm khảo sát & thống kê tương tác.</p>
+          <div class="actions">
+            <a class="btn btn--primary" href="#why">Khám phá lý do</a>
+            <a class="btn" href="#water">Tính lượng nước</a>
+          </div>
+        </div>
+        <div class="art reveal">
+          <img alt="Ảnh minh họa sức khỏe" src="https://images.unsplash.com/photo-1544776193-352d25ca82cd?q=80&w=1400&auto=format&fit=crop">
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY -->
+    <section id="why">
+      <div class="container">
+        <h2 class="reveal">Tại sao bạn cần thấu hiểu sức khỏe hơn?</h2>
+        <p class="lead reveal">Hiểu tín hiệu cơ thể giúp bạn phòng bệnh sớm, tối ưu năng suất và ra quyết định sống khoa học.</p>
+        <div class="grid-3">
+          <article class="card reveal">
+            <img alt="Phòng ngừa" src="https://images.unsplash.com/photo-1530026405186-ed1f139313f8?q=80&w=1200&auto=format&fit=crop">
+            <h3>Phòng ngừa hơn chữa trị</h3>
+            <p>Phần lớn bệnh mạn tính liên quan lối sống. Theo dõi giấc ngủ, vận động, dinh dưỡng giúp giảm rủi ro dài hạn.</p>
+          </article>
+          <article class="card reveal">
+            <img alt="Năng suất" src="https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=1200&auto=format&fit=crop">
+            <h3>Năng lượng & tập trung</h3>
+            <p>Ngủ đủ và uống đủ nước cải thiện trí nhớ, sự tập trung và tâm trạng – nền tảng của hiệu suất.</p>
+          </article>
+          <article class="card reveal">
+            <img alt="Sống khỏe" src="https://images.unsplash.com/photo-1544145945-f90425340c7e?q=80&w=1200&auto=format&fit=crop">
+            <h3>Sống lâu & chất lượng</h3>
+            <p>Thói quen nhỏ tích lũy thành lợi ích lớn: cân nặng lành mạnh, huyết áp ổn định, miễn dịch vững vàng.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLEEP -->
+    <section id="sleep">
+      <div class="container">
+        <h2 class="reveal">Giấc ngủ & sức khỏe</h2>
+        <p class="lead reveal">Thời lượng ngủ khuyến nghị theo độ tuổi. Hãy xem bạn đang ở đâu và điều chỉnh.</p>
+        <div class="card reveal">
+          <table>
+            <thead><tr><th>Nhóm tuổi</th><th>Thời lượng khuyến nghị</th></tr></thead>
+            <tbody>
+              <tr><td>Sơ sinh (0–3 tháng)</td><td>14–17 giờ/ngày</td></tr>
+              <tr><td>Nhũ nhi (4–12 tháng)</td><td>12–16 giờ/ngày (kể cả ngủ ngày)</td></tr>
+              <tr><td>Trẻ nhỏ (1–2 tuổi)</td><td>11–14 giờ/ngày (kể cả ngủ ngày)</td></tr>
+              <tr><td>Mẫu giáo (3–5 tuổi)</td><td>10–13 giờ/ngày (kể cả ngủ ngày)</td></tr>
+              <tr><td>Thiếu nhi (6–12 tuổi)</td><td>9–12 giờ/đêm</td></tr>
+              <tr><td>Thanh thiếu niên (13–18 tuổi)</td><td>8–10 giờ/đêm</td></tr>
+              <tr><td>Người lớn (18–64 tuổi)</td><td>7–9 giờ/đêm</td></tr>
+              <tr><td>Cao tuổi (≥65 tuổi)</td><td>7–8 giờ/đêm</td></tr>
+            </tbody>
+          </table>
+          <div class="grid-3">
+            <div class="card"><strong>Tránh caffeine muộn</strong><p class="lead">Ngưng cà phê/trà 6–8 giờ trước khi ngủ.</p></div>
+            <div class="card"><strong>Phòng ngủ “tối – mát – yên”</strong><p class="lead">Giảm ánh sáng xanh 1 giờ trước khi ngủ.</p></div>
+            <div class="card"><strong>Điều độ lịch sinh hoạt</strong><p class="lead">Cố định giờ ngủ – thức kể cả cuối tuần.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WATER -->
+    <section id="water">
+      <div class="container">
+        <h2 class="reveal">Nước uống mỗi ngày</h2>
+        <p class="lead reveal">Ước tính cá nhân hoá theo cân nặng & mức vận động. Uống rải đều trong ngày để hấp thu tốt hơn.</p>
+        <div class="card reveal tool">
+          <div class="row">
+            <div><label for="w">Cân nặng (kg)</label><input id="w" type="number" min="20" max="200" value="60"></div>
+            <div><label for="m">Phút vận động/đổ mồ hôi</label><input id="m" type="number" min="0" max="300" value="30"></div>
+          </div>
+          <label style="display:flex;gap:10px;align-items:center;margin-top:10px">
+            <input id="hot" type="checkbox"> Sống nơi nóng ẩm/ăn mặn (tăng ~250 ml)
+          </label>
+          <button id="calc" class="btn btn--primary" style="margin-top:12px;width:100%;max-width:260px">Tính ngay</button>
+          <div id="waterResult" class="result"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHECKUP -->
+    <section id="checkup">
+      <div class="container">
+        <h2 class="reveal">Khảo sát tự đánh giá giấc ngủ</h2>
+        <p class="lead reveal">Trả lời nhanh 4 câu hỏi để ước tính chất lượng giấc ngủ hiện tại.</p>
+        <div class="card reveal tool">
+          <div class="row">
+            <div>
+              <label>Bạn ngủ trung bình mỗi đêm?</label>
+              <select id="q1">
+                <option value="bad">&lt; 6 giờ</option>
+                <option value="ok">6–8 giờ</option>
+                <option value="good">&gt; 8 giờ</option>
+              </select>
+            </div>
+            <div>
+              <label>Bạn có hay tỉnh giấc giữa đêm?</label>
+              <select id="q2">
+                <option value="bad">Thường xuyên</option>
+                <option value="ok">Thỉnh thoảng</option>
+                <option value="good">Hầu như không</option>
+              </select>
+            </div>
+          </div>
+          <div class="row" style="margin-top:10px">
+            <div>
+              <label>Cảm giác khi thức dậy?</label>
+              <select id="q3">
+                <option value="bad">Mệt mỏi</option>
+                <option value="ok">Bình thường</option>
+                <option value="good">Sảng khoái</option>
+              </select>
+            </div>
+            <div>
+              <label>Thiết bị trước giờ ngủ</label>
+              <select id="q4">
+                <option value="bad">&gt; 1 giờ dùng màn hình</option>
+                <option value="ok">~30–60 phút</option>
+                <option value="good">&lt; 30 phút</option>
+              </select>
+            </div>
+          </div>
+          <button id="eval" class="btn" style="margin-top:12px;width:100%;max-width:260px">Xem kết quả</button>
+          <div id="sleepResult" class="result"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEWS -->
+    <section id="news">
+      <div class="container">
+        <h2 class="reveal">Bài viết & nguồn tham khảo</h2>
+        <p class="lead reveal">Một số nguồn phổ biến để bạn đọc sâu hơn về sức khỏe và lối sống lành mạnh.</p>
+        <div class="cards">
+          <article class="card post reveal">
+            <img alt="News" src="https://images.unsplash.com/photo-1551836022-4c4c79ecde51?q=80&w=1200&auto=format&fit=crop">
+            <h4><a href="https://suckhoedoisong.vn/" target="_blank" rel="noopener">Sức khỏe & Đời sống</a></h4>
+            <p>Bản tin sức khỏe chính thống; cập nhật kiến thức y khoa cho cộng đồng.</p>
+            <a href="https://suckhoedoisong.vn/" target="_blank" rel="noopener">Đọc thêm →</a>
+          </article>
+          <article class="card post reveal">
+            <img alt="Sleep" src="https://images.unsplash.com/photo-1511295742362-92c96b78f77b?q=80&w=1200&auto=format&fit=crop">
+            <h4><a href="https://vnexpress.net/suc-khoe" target="_blank" rel="noopener">VnExpress – Sức khỏe</a></h4>
+            <p>Tin tức, lời khuyên sức khỏe, dinh dưỡng, tâm lý, thể chất.</p>
+            <a href="https://vnexpress.net/suc-khoe" target="_blank" rel="noopener">Đọc thêm →</a>
+          </article>
+          <article class="card post reveal">
+            <img alt="Hydration" src="https://images.unsplash.com/photo-1523365280197-f1783db9fe62?q=80&w=1200&auto=format&fit=crop">
+            <h4><a href="https://thanhnien.vn/suc-khoe" target="_blank" rel="noopener">Thanh Niên – Sức khỏe</a></h4>
+            <p>Chuyên mục sức khỏe: bài viết, tư vấn và nghiên cứu mới.</p>
+            <a href="https://thanhnien.vn/suc-khoe" target="_blank" rel="noopener">Đọc thêm →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS -->
+    <section id="stats">
+      <div class="container">
+        <h2 class="reveal">Thống kê chuyên nghiệp</h2>
+        <p class="lead reveal">Số liệu minh họa (demo) kèm hiệu ứng đếm số.</p>
+        <div class="stats">
+          <div class="stat reveal">
+            <div class="num counter" data-target="85">0</div>
+            <div class="hint">% người trưởng thành ngủ đủ</div>
+          </div>
+          <div class="stat reveal">
+            <div class="num counter" data-target="2.5">0</div>
+            <div class="hint">Lít nước trung bình/ngày</div>
+          </div>
+          <div class="stat reveal">
+            <div class="num counter" data-target="120">0</div>
+            <div class="hint">Bài viết đã tuyển chọn</div>
+          </div>
+          <div class="stat reveal">
+            <div class="num counter" data-target="500">0</div>
+            <div class="hint">Lượt làm khảo sát</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      © By Duc Phuc • Blog “Thấu Hiểu Sức Khỏe”. Nội dung mang tính tham khảo, không thay thế tư vấn y tế
+    </div>
+  </footer>
+
+  <script>
+    // Reveal on view
+    const revealEls = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target);} });
+    },{threshold:.15});
+    revealEls.forEach(el=>io.observe(el));
+
+    // Water calculator
+    function clamp(n,min,max){n = Number(n);return Math.max(min, Math.min(max, isFinite(n)?n:min));}
+    document.getElementById('calc').addEventListener('click',()=>{
+      const w = clamp(document.getElementById('w').value, 20, 200);
+      const m = clamp(document.getElementById('m').value, 0, 300);
+      const hot = document.getElementById('hot').checked ? 250 : 0;
+      const base = w * 35;  // ml/kg
+      const extra = m * 12; // ml/phút vận động
+      const totalMl = Math.round(base + extra + hot);
+      const totalL = (totalMl/1000).toFixed(2);
+      const cups = Math.round(totalMl/250);
+      document.getElementById('waterResult').innerHTML = `≈ <strong>${totalL} L/ngày</strong> (${totalMl} ml) • ~${cups} cốc 250 ml`;
+    });
+
+    // Sleep self-check
+    document.getElementById('eval').addEventListener('click',()=>{
+      const map = {bad:-1, ok:0, good:1};
+      const score = map[document.getElementById('q1').value]
+                   + map[document.getElementById('q2').value]
+                   + map[document.getElementById('q3').value]
+                   + map[document.getElementById('q4').value];
+      let text='';
+      if(score <= -1) text='Chất lượng giấc ngủ CHƯA TỐT. Hãy ưu tiên ngủ đủ, giảm thiết bị trước giờ ngủ và tối ưu môi trường ngủ.';
+      else if(score <= 1) text='Giấc ngủ TRUNG BÌNH. Bạn đang đi đúng hướng, thử cố định giờ ngủ – thức và hạn chế caffeine muộn.';
+      else text='Giấc ngủ TỐT. Tiếp tục duy trì thói quen hiện tại!';
+      document.getElementById('sleepResult').textContent = text;
+    });
+
+    // Stats counter when in view
+    const counters = document.querySelectorAll('.counter');
+    const io2 = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          const el = entry.target;
+          const target = parseFloat(el.getAttribute('data-target'));
+          let current = 0;
+          const step = target/120;
+          const tick = () => {
+            current += step;
+            if(current >= target){ el.textContent = target; }
+            else { el.textContent = (Math.round(current*10)/10).toString().replace(/\.0$/,''); requestAnimationFrame(tick); }
+          };
+          requestAnimationFrame(tick);
+          io2.unobserve(el);
+        }
+      })
+    },{threshold:.5});
+    counters.forEach(c=>io2.observe(c));
+  </script>
+</body>
+</html>
